@@ -105,11 +105,15 @@ rule map:
         bai="{output_dir}/bams/{sample}_aligned.bam.bai",
         bamstats="{output_dir}/qc/{sample}_bamstats.txt",
         pref="{output_dir}/qc/{sample}_bamstats",
+        tmp="{output_dir}/bams/{sample}",
 
     message:
         "Aligning reads for {input.bam_no_kinetics} ..."
     shell:
         """
+        mkdir -p {params.tmp} >{log} 2>&1 # to not fill the typical /tmp and let everything else fail because of it
+        trap 'rm -rf {params.tmp}' EXIT
+        export TMPDIR={params.tmp}
         pbmm2 align {input.index} {input.bam_no_kinetics} --num-threads {resources.threads} --sort {output.bam} >{log} 2>&1
         pbindex {output.bam} --num-threads {resources.threads} >{log} 2>&1
         samtools index {output.bam} -@ {resources.threads} >{log} 2>&1
