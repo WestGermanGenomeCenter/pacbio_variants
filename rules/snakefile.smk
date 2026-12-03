@@ -172,38 +172,41 @@ rule multiqc:
         """
 
 
-
 if not config["use_deepvariant_hpc"]:
 
     rule deepvariant_singularity:
         input:
-            bam="{output_dir}/bams/{sample}_aligned.bam"
+            bam = "{output_dir}/bams/{sample}_aligned.bam"
         output:
-            vcf="{output_dir}/variants/deepvariant_{sample}/{sample}_variants.vcf.gz",
-            gvcf="{output_dir}/variants/deepvariant_{sample}/{sample}_variants.gvcf.gz",
+            vcf  = "{output_dir}/variants/deepvariant_{sample}/{sample}_variants.vcf.gz",
+            gvcf = "{output_dir}/variants/deepvariant_{sample}/{sample}_variants.gvcf.gz"
         conda:
-            "../envs/deepvariant.yaml"
+            "../envs/deepvariant.yaml"   # only needs to provide apptainer
         log:
             "{output_dir}/logs/deepvariant_{sample}.log"
         params:
-            intermediate_dir="{output_dir}/bams/{sample}_deepvariant_workdir",
-            sif_dir=config["sif_image_deepvariant"],
-            ref=config["reference"],
-            checkpoint_dir=config["deepvariant_checkpoint_dir"],
+            intermediate_dir = "{output_dir}/bams/{sample}_deepvariant_workdir",
+            sif = config["sif_image_deepvariant"],
+            ref = config["reference"],
+            checkpoint_dir = config["deepvariant_checkpoint_dir"]
         resources:
-            threads=lambda wildcards, attempt: attempt * 16,
-            time_hrs=lambda wildcards, attempt: attempt * 4,
-            mem_gb=lambda wildcards, attempt: 36 + (attempt * 12)
-
-        singularity:
-            config["sif_image_deepvariant"]
-
+            threads = lambda wildcards, attempt: attempt * 16,
+            time_hrs = lambda wildcards, attempt: attempt * 4,
+            mem_gb = lambda wildcards, attempt: 36 + (attempt * 12)
         message:
             "Calling short variants for {input.bam} using DeepVariant..."
         shell:
             """
-            /opt/deepvariant/bin/run_deepvariant --model_type=PACBIO --ref={params.ref} --reads={input.bam} --vcf_stats_report=true --output_vcf={output.vcf} --output_gvcf={output.gvcf} --num_shards {resources.threads} --intermediate_results_dir {params.intermediate_dir} >{log} 2>&1
-            rm -rf {params.intermediate_dir} >{log} 2>&1
+            apptainer exec {params.sif} /opt/deepvariant/bin/run_deepvariant \
+                --model_type=PACBIO \
+                --ref={params.ref} \
+                --reads={input.bam} \
+                --vcf_stats_report=true \
+                --output_vcf={output.vcf} \
+                --output_gvcf={output.gvcf} \
+                --num_shards {resources.threads} \
+                --intermediate_results_dir {params.intermediate_dir} >{log} 2>&1
+            rm -rf {params.intermediate_dir} >>{log} 2>&1
             """
 
 # make this the same as             apptainer run {params.sif_dir} /opt/deepvariant/bin/run_deepvariant --model_type=PACBIO --ref={params.ref} --reads={input.bam} --vcf_stats_report=true --output_vcf={output.vcf} --output_gvcf={output.gvcf} --num_shards {resources.threads} --intermediate_results_dir {params.intermediate_dir} >{log} 2>&1
