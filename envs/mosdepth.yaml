@@ -1,7 +1,9 @@
 name: mosdeph
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - mosdepth=0.3.14
   - chromograph

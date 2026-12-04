@@ -1,7 +1,9 @@
 name: rtgtools
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - rtg-tools=3.13 
   - tabix=1.11

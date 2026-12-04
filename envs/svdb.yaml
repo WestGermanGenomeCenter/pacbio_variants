@@ -1,7 +1,9 @@
 name: svdb
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies: 
   - svdb=2.12.0 # need to change to 5.3 soon
   - tabix=1.11

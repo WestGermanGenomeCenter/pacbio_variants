@@ -1,6 +1,8 @@
 name: sansa
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - sansa=0.3.1

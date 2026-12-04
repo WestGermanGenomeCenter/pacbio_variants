@@ -1,7 +1,9 @@
 name: whatshap
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - whatshap=2.8
   - tabix=1.11

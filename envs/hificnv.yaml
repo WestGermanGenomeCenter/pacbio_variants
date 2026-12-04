@@ -1,7 +1,9 @@
 name: hificnv
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - hificnv=1.0.1
   - tabix=1.11

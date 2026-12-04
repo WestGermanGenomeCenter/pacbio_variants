@@ -1,7 +1,9 @@
 name: hiphase
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - hiphase=1.7.0
   - tabix=1.11

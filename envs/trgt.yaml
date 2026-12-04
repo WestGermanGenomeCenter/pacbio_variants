@@ -1,7 +1,9 @@
 name: trgt
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - trgt=5.1.0
   - tabix=1.11

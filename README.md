@@ -252,7 +252,7 @@ When enabled, Paraphase results can be visualized using Paraviewer.
 - Reference genome and annotation resources appropriate for the selected analyses.
 - Additional databases for optional tools such as Kraken2, VEP, and AnnotSV.
 - Access to the HPC scheduler and software resources when running on a cluster.
-
+- Local copy of VEP hg38 v 115 cache (change vep version in envs/vep.yaml if you want to update vep and vep cache, always both need to be the same version).
 Individual rules may have additional requirements. See `envs/`, the workflow rules, and `config.yaml`.
 
 ## Installation

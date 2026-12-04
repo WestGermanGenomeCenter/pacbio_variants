@@ -1,7 +1,9 @@
 name: deepvariant
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - deepvariant=1.9.0
   - apptainer

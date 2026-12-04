@@ -1,6 +1,8 @@
 name: vep
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
-  - ensembl-vep
+  - ensembl-vep=115.2

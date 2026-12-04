@@ -1,7 +1,9 @@
 name: sawfish
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - sawfish=2.2.1
   - tabix=1.11

@@ -1,7 +1,9 @@
 name: snpeff
 channels:
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies: 
   - snpeff=5.4.0c # need to change to 5.3 soon
   - tabix=1.11

@@ -1,10 +1,9 @@
 name: kraken2
 channels:    # apparently there is a bcftools error if installed via conda through anything else than the conda-forge channel
-  - conda-forge
-  - bioconda
-#  - http://conda.repo.test.hhu.de/conda-forge
-#  - http://conda.repo.test.hhu.de/bioconda
-#  - http://conda.repo.test.hhu.de/main
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - samtools=1.22.1
   - kraken2=2.17.2

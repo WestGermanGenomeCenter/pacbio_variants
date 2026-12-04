@@ -1,10 +1,9 @@
 name: paraphase
 channels:
-#  - http://conda.repo.test.hhu.de/conda-forge
-#  - http://conda.repo.test.hhu.de/bioconda
-#  - http://conda.repo.test.hhu.de/main
-  - bioconda
-  - conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
 dependencies:
   - paraphase=4.1.0
   - minimap2=2.31
