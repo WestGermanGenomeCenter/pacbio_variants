@@ -21,6 +21,7 @@ include:"more_annotation.smk"
 include:"overlap.smk"
 include:"tertiary_tools.smk"
 include:"te.smk"
+include:"more_tools.smk"
 
 # this is the same as the get_output_files except minus the multiqc report
 def get_mqc_files():
@@ -71,6 +72,11 @@ def get_mqc_files():
         all.extend(expand("{output_dir}/variants/nanocaller_{sample}/{sample}_nanocaller.vcf.gz", sample=filenames_without_extension, output_dir=config["output_dir"])),
         all.extend(expand("{output_dir}/variants/sawfish_phased_{sample}/{sample}_genotyped.sv.vcf.gz", sample=filenames_without_extension, output_dir=config["output_dir"])),
         all.extend(expand("{output_dir}/variants/longphase_{sample}/{sample}_phased.vcf", sample=filenames_without_extension, output_dir=config["output_dir"])),
+    
+    if config["use_owl"]:
+        all.extend(expand("{output_dir}/variants/owl_{sample}/{sample}.owl-scores.txt", sample=filenames_without_extension, output_dir=config["output_dir"])),
+
+
 
     # mandatory output for each run minus multiqc
     all.extend(expand("{output_dir}/variants/trgt_{sample}/{sample}.vcf.gz", sample=filenames_without_extension, output_dir=config["output_dir"])),
@@ -190,7 +196,7 @@ if not config["use_deepvariant_hpc"]:
             ref = config["reference"],
             checkpoint_dir = config["deepvariant_checkpoint_dir"]
         resources:
-            threads = lambda wildcards, attempt: attempt * 16,
+            threads = lambda wildcards, attempt: attempt * 26,
             time_hrs = lambda wildcards, attempt: attempt * 4,
             mem_gb = lambda wildcards, attempt: 36 + (attempt * 12)
         message:
@@ -257,7 +263,7 @@ rule nanocaller: # output snps are already haplotaged
     log:
         "{output_dir}/logs/nanocaller_{sample}.log"
     resources:
-        threads=lambda wildcards, attempt: 12 + (attempt * 4),
+        threads=lambda wildcards, attempt: 22 + (attempt * 4),
         time_hrs=lambda wildcards, attempt: attempt * 3,
         mem_gb=lambda wildcards, attempt: 48 + (attempt * 12)
     message:

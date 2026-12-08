@@ -98,12 +98,12 @@ rule snp_overlap: # snps
         "comparing snps with rtg-tools: {input.gz_file} and {input.vcf_nano}..."
     shell:
         """
-        rm -rf {params.out_dir} 2>{log}
-        cp {input.gz_file} {params.snps} 2>{log}
-        cp {input.vcf_nano} {params.nano} 2>{log}
-        tabix -f {params.snps} 2>{log}
-        tabix -f {params.nano} 2>{log}
-        rtg vcfeval -t {params.ref_file} -b {params.snps} -c {params.nano} -o {params.out_dir} >{log} 2>&1
+        rm -rf {params.out_dir} 2>>{log}
+        cp {input.gz_file} {params.snps} 2>>{log}
+        cp {input.vcf_nano} {params.nano} 2>>{log}
+        tabix -f {params.snps} 2>>{log}
+        tabix -f {params.nano} 2>>{log}
+        rtg vcfeval -t {params.ref_file} -b {params.snps} -c {params.nano} -o {params.out_dir} >>{log} 2>&1
         """
  
 rule variants_report:

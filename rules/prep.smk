@@ -96,7 +96,7 @@ rule map:
         "{output_dir}/logs/preprocess_{sample}.log"
 
     resources:
-        threads=lambda wildcards, attempt: 6 + (attempt * 10),
+        threads=lambda wildcards, attempt: 6 + (attempt * 20),
         time_hrs=lambda wildcards, attempt: attempt * 5,
         mem_gb=lambda wildcards, attempt: 72 + (attempt * 24)
     params:

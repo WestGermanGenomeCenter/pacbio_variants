@@ -29,6 +29,12 @@ te_exclude_bed: ""                # optional BED of regions to distrust
 te_filter_extra: "--gt-source bam --require-sv-match-fam L1,SVA,ERV" # extra flags for the filter script
 
 
+
+
+use_owl: False
+owl_markers: "data/GRCh38_owl_markers.bed.gz"
+
+
 # below are data files and folders. only change if needed / not using any hg38
 gnomad_svdb: "/gpfs/project/projects/bmfz_gtl/software/pb_variants/data/gnomad.v4.1.sv.sites.vcf.gz" # needs also to be indexed
 annotsv_data_dir: "/gpfs/project/projects/bmfz_gtl/software/pb_variants/data/annotsv_data/annotsv_353/AnnotSV" # this needs to be created by annotsv itself, the installation independent from conda: use the official installation instructions here: https://github.com/lgmgeo/AnnotSV/blob/master/share/doc/AnnotSV/quickstart.md  

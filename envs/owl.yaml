@@ -1,0 +1,8 @@
+channels:
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+#  - bioconda
+#  - conda-forge
+dependencies:
+  - owl=0.4.0
+  - samtools

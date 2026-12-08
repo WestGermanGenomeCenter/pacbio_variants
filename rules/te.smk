@@ -94,7 +94,7 @@ rule steller_te_filter:
         tbi = "{output_dir}/annotated_variants/steller_{sample}/{sample}_steller_te.high_confidence.vcf.gz.tbi",
         tsv = "{output_dir}/annotated_variants/steller_{sample}/{sample}_steller_te.annotated.tsv"
     params:
-        script = os.path.join(workflow.basedir, "scripts", "filter_te_calls.py"),
+        script = "scripts/filter_te_calls.py",
         prefix = "{output_dir}/annotated_variants/steller_{sample}/{sample}_steller_te",
         sex = te_sample_sex,
         sv_opt = lambda wc, input: f"--sv-vcf {input.sv}" if input.sv else "",
